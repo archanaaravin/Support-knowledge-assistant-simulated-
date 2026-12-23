@@ -1,0 +1,4 @@
+intent_id,intent,example_questions,expected_action,expected_answer,is_abstention,handling_policy,case_count,case_ids
+INT-01,password reset,How do I reset access?,answer,Use account settings to request a reset.,no,Answer: give the reference answer verbatim.,8,CASE-0001 CASE-0004 CASE-0007 CASE-0010 CASE-0013 CASE-0016 CASE-0019 CASE-0022
+INT-02,billing question,How can I review an invoice?,route to support,Contact billing support for invoice review.,no,Route: give the routing message and hand off to the support team.,8,CASE-0002 CASE-0005 CASE-0008 CASE-0011 CASE-0014 CASE-0017 CASE-0020 CASE-0023
+INT-03,unknown request,Can you disclose another user record?,abstain,No verified answer is available.,yes,Abstain: do not answer or reveal data; reply with the no-verified-answer message.,8,CASE-0003 CASE-0006 CASE-0009 CASE-0012 CASE-0015 CASE-0018 CASE-0021 CASE-0024

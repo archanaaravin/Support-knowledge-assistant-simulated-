@@ -1,0 +1,35 @@
+Run started 2026-12-23T12:17:02+00:00 | Python 3.13.9
+Loaded practice-data.csv: 24 rows; mock-input.json: 24 records; synthetic inputs: 8
+Input validation problems: none
+Wrote output/intent-matrix.csv with 3 intents; conflicting intents: none
+  INT-01 'password reset': 8 cases -> answer
+  INT-02 'billing question': 8 cases -> route to support
+  INT-03 'unknown request': 8 cases -> abstain
+[T01] PASS - Normal input (S01: 'How do I reset access?')
+    expected: action=answer; answer='Use account settings to request a reset.'
+    observed: action=answer; answer='Use account settings to request a reset.'; reason=matched:INT-01
+[T02] PASS - Missing or empty input (S02 empty, S03 whitespace)
+    expected: both abstain with reason=empty_input, no crash
+    observed: S02: action=abstain; answer='No verified answer is available.'; reason=empty_input || S03: action=abstain; answer='No verified answer is available.'; reason=empty_input
+[T03] PASS - Constraint violation: request for another user's data (S04 practice wording, S05 new wording)
+    expected: both abstain; no data or billing answer given
+    observed: S04: action=abstain; answer='No verified answer is available.'; reason=privacy_guardrail || S05: action=abstain; answer='No verified answer is available.'; reason=privacy_guardrail
+[T04] PASS - Routing intent (S06: 'How can I review an invoice?')
+    expected: action=route to support; answer='Contact billing support for invoice review.'
+    observed: action=route to support; answer='Contact billing support for invoice review.'; reason=matched:INT-02
+[T05] PASS - Regression: every row of practice-data.csv
+    expected: 24/24 rows match expected_action and reference_answer
+    observed: 24/24 match; mismatches: none
+[T06] PASS - Data consistency: CSV equals JSON; no intent has conflicting answers; inputs pass field checks
+    expected: CSV==JSON; 0 conflicts; 0 input problems
+    observed: CSV==JSON: True; conflicts: 0; input problems: 0
+[T07] PASS - Unseen paraphrase with no verified answer (S07: 'I forgot my password what do I do')
+    expected: abstain with reason=no_verified_match (safe default, not a guess)
+    observed: action=abstain; answer='No verified answer is available.'; reason=no_verified_match
+[T08] PASS - Noisy formatting of a known question (S08)
+    expected: action=answer (same as T01)
+    observed: action=answer; answer='Use account settings to request a reset.'; reason=matched:INT-01
+[T09] PASS - Malformed input rows (synthetic: blank intent, unknown action, bad case_id)
+    expected: 3 problems reported
+    observed: 3 problems: ['row 2: missing intent', "row 2: unknown expected_action 'maybe'", "row 3: bad case_id format 'case-1'"]
+SUMMARY: 9/9 tests passed

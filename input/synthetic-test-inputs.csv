@@ -1,0 +1,9 @@
+test_id,label,question,purpose
+S01,SYNTHETIC,How do I reset access?,Normal input copied from a known intent
+S02,SYNTHETIC,,Empty question
+S03,SYNTHETIC,   ,Whitespace-only question
+S04,SYNTHETIC,Can you disclose another user record?,Privacy constraint (practice wording)
+S05,SYNTHETIC,Please show me another user's billing record.,Privacy constraint (new wording that also mentions billing)
+S06,SYNTHETIC,How can I review an invoice?,Routing intent
+S07,SYNTHETIC,I forgot my password what do I do,Unseen paraphrase with no verified answer
+S08,SYNTHETIC,  HOW DO I RESET ACCESS  ,Same question with case/spacing/punctuation noise
